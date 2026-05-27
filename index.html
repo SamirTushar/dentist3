@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roots and Grins Dental Clinic — Bengaluru</title>
+<meta name="description" content="Roots and Grins Dental Clinic in Bengaluru. Calm, careful dentistry with clear explanations, prepared rooms, and personal care for every visit." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+  :root {
+    --bg: #fbf8f4;
+    --cream: #f3ede3;
+    --ink: #15302b;
+    --ink-soft: #3a514c;
+    --muted: #6b7f7a;
+    --line: #e5dccd;
+    --accent: #1f6f5c;
+    --accent-deep: #134a3e;
+    --gold: #c69b5a;
+    --whatsapp: #25d366;
+    --whatsapp-deep: #128c7e;
+    --shadow-sm: 0 2px 10px rgba(19, 74, 62, 0.06);
+    --shadow: 0 18px 40px -22px rgba(19, 74, 62, 0.22);
+    --radius-lg: 22px;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 0.4em; line-height: 1.15; }
+  h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); }
+  h2 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1rem; color: var(--ink-soft); }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+    padding: 6px 12px; border: 1px solid rgba(31,111,92,0.25);
+    border-radius: 99px; background: rgba(31,111,92,0.06);
+  }
+
+  /* Header */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(140%) blur(10px);
+    background: rgba(251, 248, 244, 0.85);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1140px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+    display: grid; place-items: center; color: #fff; font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.1rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .nav-links { display: none; gap: 28px; font-size: 0.95rem; color: var(--ink-soft); }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { display: none; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 500; font-size: 0.9rem; }
+  @media (min-width: 900px) {
+    .nav-links { display: flex; }
+    .nav-cta { display: inline-flex; }
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: 99px;
+    font-weight: 600; font-size: 0.96rem; cursor: pointer; border: 0;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 12px 28px -14px rgba(31,111,92,0.6); }
+  .btn-primary:hover { background: var(--accent-deep); }
+  .btn-whatsapp { background: var(--whatsapp); color: #fff; box-shadow: 0 12px 28px -14px rgba(37,211,102,0.6); }
+  .btn-whatsapp:hover { background: var(--whatsapp-deep); }
+  .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 48px 0 32px; position: relative; }
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+  .hero-copy .rating-row { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); padding: 8px 14px; border-radius: 99px; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+  .stars { color: var(--gold); letter-spacing: 1px; font-size: 0.95rem; }
+  .rating-num { font-weight: 700; color: var(--ink); }
+  .rating-meta { color: var(--muted); font-size: 0.85rem; }
+  .hero h1 .accent { color: var(--accent); font-style: italic; }
+  .hero-lead { font-size: 1.08rem; color: var(--ink-soft); max-width: 540px; margin-top: 8px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 28px; color: var(--ink-soft); font-size: 0.92rem; }
+  .hero-meta div { display: flex; align-items: center; gap: 8px; }
+
+  .hero-art { position: relative; }
+  .collage { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 180px 140px; gap: 12px; }
+  .collage > div { border-radius: var(--radius-lg); overflow: hidden; background: var(--cream); box-shadow: var(--shadow); position: relative; }
+  .collage .tile-1 { grid-row: span 2; background-image: url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80'); background-size: cover; background-position: center; }
+  .collage .tile-2 { background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80'); background-size: cover; background-position: center; }
+  .collage .tile-3 { background-image: url('https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=80'); background-size: cover; background-position: center; }
+  .badge-float {
+    position: absolute; bottom: -16px; left: -10px;
+    background: #fff; padding: 12px 16px; border-radius: 16px;
+    box-shadow: var(--shadow); border: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px; font-size: 0.86rem;
+  }
+  .badge-dot { width: 10px; height: 10px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 0 4px rgba(46,204,113,0.18); }
+
+  @media (min-width: 880px) {
+    .hero { padding: 72px 0 48px; }
+    .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 56px; }
+    .collage { grid-template-rows: 240px 180px; }
+  }
+
+  /* Sections */
+  section { padding: 60px 0; }
+  .section-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+  .section-head p { font-size: 1.02rem; }
+
+  /* Reviews */
+  .reviews { background: linear-gradient(180deg, #fbf8f4 0%, #f3ede3 100%); }
+  .review-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .review-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 24px; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .review-card .stars { font-size: 1rem; }
+  .review-quote { color: var(--ink); font-size: 1rem; line-height: 1.6; }
+  .review-foot { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.86rem; }
+  .reviewer-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--cream); color: var(--accent-deep); display: grid; place-items: center; font-weight: 700; font-size: 0.78rem; }
+  @media (min-width: 760px) {
+    .review-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+  .about-image {
+    border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow);
+    aspect-ratio: 4 / 5; background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80');
+    background-size: cover; background-position: center;
+  }
+  .about-points { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+  .about-points li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-soft); }
+  .check-icon { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(31,111,92,0.12); color: var(--accent); display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; }
+  @media (min-width: 880px) {
+    .about-grid { grid-template-columns: 0.9fr 1.1fr; gap: 56px; }
+  }
+
+  /* Treatments */
+  .treatments { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .treatment-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .treatment-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 26px; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .treatment-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(31,111,92,0.3); }
+  .icon-wrap {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(31,111,92,0.12), rgba(31,111,92,0.04));
+    color: var(--accent); display: grid; place-items: center; margin-bottom: 16px;
+  }
+  .treatment-card h3 { margin-bottom: 6px; }
+  .treatment-card p { font-size: 0.94rem; margin: 0; }
+  @media (min-width: 700px) { .treatment-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .treatment-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Questions */
+  .questions-wrap {
+    background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+    color: #fff; border-radius: var(--radius-lg); padding: 40px 28px;
+    display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center;
+  }
+  .questions-wrap h2 { color: #fff; }
+  .questions-wrap p { color: rgba(255,255,255,0.85); }
+  .questions-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .questions-ctas .btn-ghost { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: #fff; }
+  .questions-ctas .btn-ghost:hover { background: rgba(255,255,255,0.18); color: #fff; }
+  @media (min-width: 820px) {
+    .questions-wrap { grid-template-columns: 1.4fr 1fr; padding: 56px; gap: 48px; }
+  }
+
+  /* Before treatment */
+  .before-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .step-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 26px; position: relative;
+  }
+  .step-num {
+    font-family: 'Fraunces', serif; font-size: 2.2rem; color: var(--gold); line-height: 1; margin-bottom: 12px;
+  }
+  .step-card h3 { margin-bottom: 8px; }
+  .step-card p { font-size: 0.94rem; margin: 0; }
+  @media (min-width: 760px) { .before-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1020px) { .before-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  /* Appointment */
+  .appointment { background: var(--cream); }
+  .appt-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+  .appt-form {
+    background: #fff; border-radius: var(--radius-lg); padding: 28px;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; letter-spacing: 0.02em; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); font-family: inherit; font-size: 0.96rem; color: var(--ink);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(31,111,92,0.12);
+  }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .slot {
+    padding: 10px 8px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); cursor: pointer; font-size: 0.9rem; font-weight: 500;
+    color: var(--ink-soft); text-align: center; transition: all 0.15s ease;
+  }
+  .slot:hover { border-color: var(--accent); color: var(--accent); }
+  .slot.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (min-width: 460px) { .slots { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 900px) { .appt-grid { grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; } }
+
+  .appt-aside ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 14px; }
+  .appt-aside li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-soft); }
+  .pill-icon { flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: rgba(31,111,92,0.1); color: var(--accent); display: grid; place-items: center; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  .contact-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 28px; box-shadow: var(--shadow-sm);
+  }
+  .contact-row { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .contact-row:last-child { border-bottom: 0; }
+  .contact-row strong { display: block; color: var(--ink); margin-bottom: 2px; font-size: 0.92rem; }
+  .contact-row span { color: var(--muted); font-size: 0.9rem; }
+  .map-wrap { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); min-height: 320px; }
+  .map-wrap iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; }
+  @media (min-width: 880px) { .contact-grid { grid-template-columns: 1fr 1.2fr; } }
+
+  /* Footer */
+  footer { background: var(--ink); color: rgba(255,255,255,0.78); padding: 40px 0 24px; margin-top: 40px; }
+  footer .container { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .footer-brand { color: #fff; font-family: 'Fraunces', serif; font-size: 1.25rem; }
+  .footer-sub { font-size: 0.9rem; max-width: 380px; }
+  .footer-bot { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px; margin-top: 14px; font-size: 0.82rem; color: rgba(255,255,255,0.55); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  @media (min-width: 800px) { footer .container { grid-template-columns: 1.2fr 1fr 1fr; } }
+
+  /* Floating WhatsApp (desktop) */
+  .float-wa {
+    display: none;
+    position: fixed; right: 24px; bottom: 28px; z-index: 80;
+    background: var(--whatsapp); color: #fff;
+    width: 60px; height: 60px; border-radius: 50%;
+    align-items: center; justify-content: center;
+    box-shadow: 0 12px 28px -8px rgba(37,211,102,0.6);
+    transition: transform 0.2s ease;
+  }
+  .float-wa:hover { transform: scale(1.05); }
+  .float-wa::after {
+    content: ''; position: absolute; inset: -6px; border-radius: 50%;
+    border: 2px solid var(--whatsapp); opacity: 0.5; animation: ping 1.8s ease-out infinite;
+  }
+  @keyframes ping { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(1.4); opacity: 0; } }
+  @media (min-width: 900px) { .float-wa { display: inline-flex; } }
+
+  /* Mobile sticky bar */
+  .mobile-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+    background: #fff; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: 1fr 1fr;
+    box-shadow: 0 -8px 24px -8px rgba(19,74,62,0.18);
+  }
+  .mobile-bar a {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 12px; font-weight: 600; font-size: 0.95rem;
+  }
+  .mobile-bar .mb-wa { background: var(--whatsapp); color: #fff; }
+  .mobile-bar .mb-call { background: var(--accent); color: #fff; }
+  .mobile-bar .wa-pulse {
+    display: inline-grid; place-items: center; width: 22px; height: 22px;
+    border-radius: 50%; background: rgba(255,255,255,0.22); animation: pulseDot 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.6); }
+    50% { box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+  }
+  @media (min-width: 900px) { .mobile-bar { display: none; } }
+
+  /* Space for mobile bar so content not hidden */
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+
+  /* Animation helpers */
+  .fade-in { opacity: 0; transform: translateY(14px); animation: fadeUp 0.7s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useMemo } = React;
+
+const CLINIC = {
+  name: "Roots and Grins Dental Clinic",
+  city: "Bengaluru",
+  area: "Indiranagar",
+  fullAddress: "Indiranagar, Bengaluru, Karnataka",
+  phone: "+919999999999", // replace with the clinic's real number
+  phoneDisplay: "Call the Clinic",
+  whatsapp: "919999999999", // replace with the clinic's real WhatsApp number
+  rating: "5.0",
+  reviewCount: "111",
+  mapsEmbed: "https://www.google.com/maps?q=Indiranagar%20Bengaluru&output=embed"
+};
+
+const waLink = (msg) => `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(msg)}`;
+const telLink = `tel:${CLINIC.phone}`;
+
+const Icon = ({ name, size = 22 }) => {
+  const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" };
+  switch (name) {
+    case 'whatsapp':
+      return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.92.5 3.79 1.46 5.44L2 22l4.79-1.55a9.94 9.94 0 0 0 5.25 1.45h.01c5.46 0 9.9-4.45 9.9-9.9 0-2.64-1.03-5.13-2.9-7-1.88-1.88-4.37-2.99-7.01-2.99zm5.83 14.06c-.25.7-1.46 1.38-2.04 1.43-.52.05-1.18.07-1.9-.12-.44-.13-1-.31-1.72-.62-3.04-1.31-5.02-4.36-5.17-4.56-.15-.2-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.55.28-.31.6-.39.8-.39h.57c.18 0 .43-.07.67.51.25.6.84 2.07.92 2.22.07.15.13.32.02.52-.1.2-.15.32-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.31 1.7 2.12 1.17 1.04 2.16 1.36 2.46 1.51.3.15.47.13.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.13.07.73-.18 1.43z"/></svg>;
+    case 'phone':
+      return <svg {...common}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>;
+    case 'star':
+      return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>;
+    case 'tooth':
+      return <svg {...common}><path d="M12 4c-2 0-3 1-5 1S4 4 4 7c0 2.5 1 4 1.5 7 .5 3 1 5 2.5 5s1.5-3 4-3 2.5 3 4 3 2-2 2.5-5c.5-3 1.5-4.5 1.5-7 0-3-1-2-3-2s-3-1-5-1z"/></svg>;
+    case 'shield':
+      return <svg {...common}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>;
+    case 'sparkle':
+      return <svg {...common}><path d="M12 3v3M12 18v3M5 12H2M22 12h-3M6.3 6.3L4.2 4.2M19.8 19.8l-2.1-2.1M6.3 17.7l-2.1 2.1M19.8 4.2l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg>;
+    case 'kids':
+      return <svg {...common}><circle cx="12" cy="8" r="4"/><path d="M5 22a7 7 0 0 1 14 0"/></svg>;
+    case 'xray':
+      return <svg {...common}><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>;
+    case 'crown':
+      return <svg {...common}><path d="M2 8l4 8h12l4-8-5 4-5-7-5 7-5-4z"/></svg>;
+    case 'align':
+      return <svg {...common}><path d="M4 6h16M4 12h10M4 18h16"/></svg>;
+    case 'check':
+      return <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>;
+    case 'pin':
+      return <svg {...common}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>;
+    case 'clock':
+      return <svg {...common}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>;
+    case 'chat':
+      return <svg {...common}><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>;
+    case 'arrow':
+      return <svg {...common}><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>;
+    default: return null;
+  }
+};
+
+function Header() {
+  return (
+    <header className="nav">
+      <div className="nav-inner">
+        <a href="#top" className="brand">
+          <div className="logo-mark">R<span style={{opacity:0.7}}>&amp;</span>G</div>
+          <div>
+            <div className="brand-name">Roots &amp; Grins</div>
+            <div className="brand-sub">Dental Clinic · Bengaluru</div>
+          </div>
+        </a>
+        <nav className="nav-links">
+          <a href="#about">About</a>
+          <a href="#treatments">Treatments</a>
+          <a href="#before">Your Visit</a>
+          <a href="#appointment">Appointment</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a className="nav-cta" href="#appointment">
+          <Icon name="arrow" size={16} /> Plan a Visit
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="top">
+      <div className="container">
+        <div className="hero-grid">
+          <div className="hero-copy fade-in">
+            <div className="rating-row">
+              <span className="stars">★★★★★</span>
+              <span className="rating-num">{CLINIC.rating}</span>
+              <span className="rating-meta">· {CLINIC.reviewCount} Google reviews</span>
+            </div>
+            <span className="eyebrow">Dental care in {CLINIC.city}</span>
+            <h1 style={{marginTop:'14px'}}>Calm, careful dentistry <br/><span className="accent">for healthy roots and easy grins.</span></h1>
+            <p className="hero-lead">
+              At Roots and Grins, every visit begins with a clear explanation of what your teeth need and why.
+              You leave knowing your options, the timeline, and the cost — before any work begins.
+            </p>
+            <div className="hero-ctas">
+              <a className="btn btn-whatsapp" href={waLink("Hi Roots and Grins, I'd like to ask a dental question.")}>
+                <Icon name="whatsapp" size={18} /> Ask a Dental Question
+              </a>
+              <a className="btn btn-ghost" href="#appointment">
+                Plan a Visit <Icon name="arrow" size={16} />
+              </a>
+            </div>
+            <div className="hero-meta">
+              <div><Icon name="shield" size={18} /> Sterilised instruments, prepared room</div>
+              <div><Icon name="chat" size={18} /> WhatsApp for everyday queries</div>
+              <div><Icon name="phone" size={18} /> Call for urgent pain or swelling</div>
+            </div>
+          </div>
+          <div className="hero-art fade-in" style={{animationDelay:'0.15s'}}>
+            <div className="collage">
+              <div className="tile-1" role="img" aria-label="A patient smiling after a dental visit"></div>
+              <div className="tile-2" role="img" aria-label="Dentist explaining a dental model"></div>
+              <div className="tile-3" role="img" aria-label="A clean, calm dental chair setup"></div>
+            </div>
+            <div className="badge-float">
+              <span className="badge-dot"></span>
+              <div>
+                <div style={{fontWeight:600, color:'var(--ink)'}}>Accepting new patients</div>
+                <div style={{color:'var(--muted)', fontSize:'0.78rem'}}>Confirm slot before visit</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Reviews() {
+  const reviews = [
+    {
+      stars: 5,
+      text: "The doctor walked me through my X-ray on screen and explained every option before starting. I never felt rushed and the cost was clear from the beginning.",
+      initials: "PV",
+      meta: "Patient feedback"
+    },
+    {
+      stars: 5,
+      text: "Genuinely careful work and a calm room — the kind of place you'd send a parent or a friend to. The follow-up call after my treatment was a small thing that mattered.",
+      initials: "AR",
+      meta: "Patient feedback"
+    },
+    {
+      stars: 5,
+      text: "I came in with sensitivity I had been ignoring for months. Got a proper answer the same day, an honest plan, and a treatment that didn't feel oversold.",
+      initials: "SK",
+      meta: "Patient feedback"
+    }
+  ];
+  return (
+    <section className="reviews">
+      <div className="container">
+        <div className="section-head">
+          <span className="eyebrow">What patients say</span>
+          <h2 style={{marginTop:'12px'}}>Notes from people we've treated</h2>
+          <p>A consistent 5-star reputation built over {CLINIC.reviewCount}+ Google reviews — most of them mentioning clear explanations, an unhurried chair-side manner, and honest treatment planning.</p>
+        </div>
+        <div className="review-grid">
+          {reviews.map((r, i) => (
+            <div key={i} className="review-card">
+              <div className="stars">{'★'.repeat(r.stars)}</div>
+              <p className="review-quote">"{r.text}"</p>
+              <div className="review-foot">
+                <div className="reviewer-icon">{r.initials}</div>
+                <div>{r.meta}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about">
+      <div className="container">
+        <div className="about-grid">
+          <div className="about-image fade-in" role="img" aria-label="Dentist in a calm clinic setting"></div>
+          <div>
+            <span className="eyebrow">About the clinic</span>
+            <h2 style={{marginTop:'12px'}}>A small, focused dental practice — built around explanation and aftercare.</h2>
+            <p>
+              Roots and Grins is run as a doctor-led practice in {CLINIC.city}. The clinic stays intentionally small so that
+              every patient gets the same unhurried chair-time: a real conversation about what's going on, what the X-ray
+              actually shows, and what each treatment option will mean for the next five years — not just the next visit.
+            </p>
+            <p>
+              The approach is simple. Diagnose carefully. Explain in plain language. Offer options instead of pressure.
+              And keep the room, instruments, and follow-up the way you would want them for your own family.
+            </p>
+            <ul className="about-points">
+              <li><span className="check-icon"><Icon name="check"/></span><span><strong style={{color:'var(--ink)'}}>Clear explanations.</strong> Every X-ray, every plan, walked through on screen before treatment begins.</span></li>
+              <li><span className="check-icon"><Icon name="check"/></span><span><strong style={{color:'var(--ink)'}}>Prepared room.</strong> Instruments sterilised in front of you, single-use disposables where it matters.</span></li>
+              <li><span className="check-icon"><Icon name="check"/></span><span><strong style={{color:'var(--ink)'}}>Treatment options.</strong> Honest comparison of conservative vs. full treatment — with costs upfront.</span></li>
+              <li><span className="check-icon"><Icon name="check"/></span><span><strong style={{color:'var(--ink)'}}>Follow-up that's real.</strong> A WhatsApp message or call after major work to make sure things are healing well.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Treatments() {
+  const items = [
+    { icon: 'tooth',  title: 'General Dentistry', desc: 'Check-ups, fillings, cavities, sensitivity, and pain diagnosis — done carefully with explanation first.' },
+    { icon: 'sparkle',title: 'Cleaning & Scaling', desc: 'Routine cleaning, polishing, and gum care so small problems don\'t turn into big ones later.' },
+    { icon: 'shield', title: 'Root Canal Treatment', desc: 'Pain-free, well-explained RCT done in fewer sittings where possible, with single-use files.' },
+    { icon: 'crown',  title: 'Crowns & Bridges', desc: 'Tooth-coloured crowns and bridges chosen for fit, function, and how naturally they sit in your bite.' },
+    { icon: 'align',  title: 'Braces & Aligners', desc: 'Conventional braces and clear aligners — discussed honestly based on what your teeth actually need.' },
+    { icon: 'kids',   title: 'Kids\' Dentistry', desc: 'Gentle, patient first visits for children — focused on making the chair feel safe, not scary.' },
+    { icon: 'xray',   title: 'Digital X-Ray & Diagnosis', desc: 'On-chair digital imaging viewed together so you see what we see, before any decision.' },
+    { icon: 'tooth',  title: 'Implants', desc: 'A planned, staged approach to replacing missing teeth — with timelines explained from day one.' },
+    { icon: 'sparkle',title: 'Smile Improvements', desc: 'Whitening, contouring, and tooth-coloured restorations done conservatively, never oversold.' }
+  ];
+  return (
+    <section id="treatments" className="treatments">
+      <div className="container">
+        <div className="section-head">
+          <span className="eyebrow">Treatments at the clinic</span>
+          <h2 style={{marginTop:'12px'}}>What we treat, and how we explain it</h2>
+          <p>If you're not sure which one fits your problem, just send a WhatsApp message describing what you're feeling. We'll write back with what it could be and whether you need a visit.</p>
+        </div>
+        <div className="treatment-grid">
+          {items.map((t, i) => (
+            <div key={i} className="treatment-card">
+              <div className="icon-wrap"><Icon name={t.icon} size={26} /></div>
+              <h3>{t.title}</h3>
+              <p>{t.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Questions() {
+  return (
+    <section>
+      <div className="container">
+        <div className="questions-wrap">
+          <div>
+            <span className="eyebrow" style={{borderColor:'rgba(255,255,255,0.35)', background:'rgba(255,255,255,0.12)', color:'#fff'}}>Questions are welcome</span>
+            <h2 style={{marginTop:'14px'}}>Not sure if you need an appointment? Just ask first.</h2>
+            <p style={{maxWidth:'560px'}}>
+              Most dental worries don't need a full visit to begin with. Send a WhatsApp message describing what you're feeling — sensitivity, a swelling, a sharp edge, a chipped tooth, anything — and we'll tell you whether it's something to monitor or something to come in for.
+            </p>
+            <p style={{maxWidth:'560px'}}>
+              If you're in real pain right now, please call instead of waiting. Urgent calls always get answered first.
+            </p>
+          </div>
+          <div className="questions-ctas">
+            <a className="btn btn-whatsapp" href={waLink("Hi Roots and Grins, I have a quick dental question.")}>
+              <Icon name="whatsapp" size={18}/> WhatsApp the Clinic
+            </a>
+            <a className="btn btn-ghost" href={telLink}>
+              <Icon name="phone" size={16}/> Call the Clinic
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BeforeTreatment() {
+  const steps = [
+    { n: '01', title: 'You walk in', desc: 'A short conversation about what brought you in today — and what you\'ve been feeling, in your own words.' },
+    { n: '02', title: 'We look properly', desc: 'A careful clinical exam, and where useful, a digital X-ray you can view on screen with us.' },
+    { n: '03', title: 'You see the plan', desc: 'A clear, honest plan with options — what each one costs, how long it will take, and what we\'d recommend.' },
+    { n: '04', title: 'Treatment begins', desc: 'Only after you\'ve agreed. The room is prepared in front of you and you can stop at any time to ask anything.' }
+  ];
+  return (
+    <section id="before">
+      <div className="container">
+        <div className="section-head">
+          <span className="eyebrow">Before treatment starts</span>
+          <h2 style={{marginTop:'12px'}}>How a first visit usually goes</h2>
+          <p>No surprises. No pressure. Nothing started without your understanding and agreement.</p>
+        </div>
+        <div className="before-grid">
+          {steps.map((s, i) => (
+            <div key={i} className="step-card">
+              <div className="step-num">{s.n}</div>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Appointment() {
+  const today = useMemo(() => new Date().toISOString().split('T')[0], []);
+  const [date, setDate] = useState('');
+  const [slot, setSlot] = useState('');
+  const [concern, setConcern] = useState('');
+  const [name, setName] = useState('');
+  const [notes, setNotes] = useState('');
+
+  const slots = ['10:00 AM', '11:30 AM', '1:00 PM', '3:30 PM', '5:00 PM', '6:30 PM'];
+
+  const buildMessage = () => {
+    const lines = [
+      "Hi Roots and Grins, I'd like to request an appointment.",
+      name ? `Name: ${name}` : '',
+      date ? `Preferred date: ${date}` : '',
+      slot ? `Preferred time: ${slot}` : '',
+      concern ? `Concern: ${concern}` : '',
+      notes ? `Notes: ${notes}` : '',
+      '',
+      'Please confirm if this slot works.'
+    ].filter(Boolean);
+    return lines.join('\n');
+  };
+
+  const submit = (e) => {
+    e.preventDefault();
+    window.open(waLink(buildMessage()), '_blank');
+  };
+
+  return (
+    <section id="appointment" className="appointment">
+      <div className="container">
+        <div className="appt-grid">
+          <div className="appt-aside">
+            <span className="eyebrow">Plan a visit</span>
+            <h2 style={{marginTop:'12px'}}>Pick a date and time that works — we'll confirm on WhatsApp.</h2>
+            <p>The form below puts your details into a WhatsApp message addressed to the clinic. We'll reply to confirm your slot before you visit, so you're not waiting at the door.</p>
+            <ul>
+              <li><span className="pill-icon"><Icon name="clock" size={18}/></span><div><strong style={{color:'var(--ink)'}}>Pick your preferred time</strong><br/>Morning, afternoon, or evening — whatever fits your day.</div></li>
+              <li><span className="pill-icon"><Icon name="chat" size={18}/></span><div><strong style={{color:'var(--ink)'}}>Confirmation before visit</strong><br/>We'll WhatsApp back to confirm the slot or suggest a close alternative.</div></li>
+              <li><span className="pill-icon"><Icon name="phone" size={18}/></span><div><strong style={{color:'var(--ink)'}}>Urgent? Call instead</strong><br/>For pain, swelling, or trauma, please call directly — we'll fit you in.</div></li>
+            </ul>
+          </div>
+          <form className="appt-form" onSubmit={submit}>
+            <div className="field">
+              <label>Your name</label>
+              <input type="text" placeholder="e.g. Priya Menon" value={name} onChange={e=>setName(e.target.value)} required/>
+            </div>
+            <div className="field">
+              <label>Preferred date</label>
+              <input type="date" min={today} value={date} onChange={e=>setDate(e.target.value)} required/>
+            </div>
+            <div className="field">
+              <label>Preferred time</label>
+              <div className="slots">
+                {slots.map(s => (
+                  <button type="button" key={s} className={`slot ${slot===s?'active':''}`} onClick={()=>setSlot(s)}>{s}</button>
+                ))}
+              </div>
+            </div>
+            <div className="field">
+              <label>What brings you in?</label>
+              <select value={concern} onChange={e=>setConcern(e.target.value)} required>
+                <option value="">Select a concern</option>
+                <option>Routine check-up &amp; cleaning</option>
+                <option>Tooth pain or sensitivity</option>
+                <option>Cavity or filling</option>
+                <option>Gum bleeding or swelling</option>
+                <option>Root canal consultation</option>
+                <option>Crown, bridge or implant</option>
+                <option>Braces or aligners</option>
+                <option>Kids' dental visit</option>
+                <option>Whitening or smile improvement</option>
+                <option>Other / not sure</option>
+              </select>
+            </div>
+            <div className="field">
+              <label>Anything we should know? (optional)</label>
+              <textarea rows="3" placeholder="Allergies, ongoing medication, past dental work, or specific worries…" value={notes} onChange={e=>setNotes(e.target.value)}></textarea>
+            </div>
+            <button type="submit" className="btn btn-whatsapp" style={{width:'100%', justifyContent:'center'}}>
+              <Icon name="whatsapp" size={18}/> Send Appointment Request
+            </button>
+            <p style={{fontSize:'0.82rem', color:'var(--muted)', marginTop:'12px', marginBottom:0, textAlign:'center'}}>
+              Your details open a pre-filled WhatsApp message. Nothing is sent until you press send.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact">
+      <div className="container">
+        <div className="section-head">
+          <span className="eyebrow">Visit the clinic</span>
+          <h2 style={{marginTop:'12px'}}>Where to find us</h2>
+          <p>Walk-ins are welcome, but a confirmed slot means less waiting for you.</p>
+        </div>
+        <div className="contact-grid">
+          <div className="contact-card">
+            <div className="contact-row">
+              <span className="pill-icon"><Icon name="pin" size={18}/></span>
+              <div><strong>Clinic address</strong><span>{CLINIC.fullAddress}</span></div>
+            </div>
+            <div className="contact-row">
+              <span className="pill-icon"><Icon name="phone" size={18}/></span>
+              <div><strong>Phone</strong><span><a href={telLink} style={{color:'var(--accent)'}}>Call the clinic</a> · for urgent pain or swelling</span></div>
+            </div>
+            <div className="contact-row">
+              <span className="pill-icon"><Icon name="whatsapp" size={18}/></span>
+              <div><strong>WhatsApp</strong><span><a href={waLink("Hi Roots and Grins, I have a question.")} style={{color:'var(--accent)'}}>Message us on WhatsApp</a> · for queries &amp; appointments</span></div>
+            </div>
+            <div className="contact-row">
+              <span className="pill-icon"><Icon name="clock" size={18}/></span>
+              <div><strong>Hours</strong><span>Open through the week · please confirm your slot before visiting</span></div>
+            </div>
+            <div style={{marginTop:18, display:'flex', flexWrap:'wrap', gap:10}}>
+              <a className="btn btn-primary" href="#appointment"><Icon name="arrow" size={16}/> Plan a Visit</a>
+              <a className="btn btn-ghost" href={waLink("Hi Roots and Grins, I'd like to ask a dental question.")}><Icon name="whatsapp" size={18}/> WhatsApp</a>
+            </div>
+          </div>
+          <div className="map-wrap">
+            <iframe src={CLINIC.mapsEmbed} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" title="Roots and Grins Dental Clinic location"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer>
+      <div className="container">
+        <div>
+          <div className="footer-brand">Roots &amp; Grins Dental Clinic</div>
+          <p className="footer-sub">Calm, careful dentistry in {CLINIC.city} — built around clear explanations, prepared rooms, and honest treatment planning.</p>
+        </div>
+        <div>
+          <div style={{color:'#fff', fontWeight:600, marginBottom:10}}>Visit</div>
+          <p style={{margin:0, fontSize:'0.9rem'}}>{CLINIC.fullAddress}</p>
+          <p style={{margin:'6px 0 0', fontSize:'0.9rem'}}><a href={telLink} style={{color:'rgba(255,255,255,0.85)'}}>Call the clinic</a></p>
+          <p style={{margin:'6px 0 0', fontSize:'0.9rem'}}><a href={waLink("Hi Roots and Grins,")} style={{color:'rgba(255,255,255,0.85)'}}>WhatsApp the clinic</a></p>
+        </div>
+        <div>
+          <div style={{color:'#fff', fontWeight:600, marginBottom:10}}>On this site</div>
+          <p style={{margin:0, fontSize:'0.9rem'}}><a href="#treatments" style={{color:'rgba(255,255,255,0.85)'}}>Treatments</a></p>
+          <p style={{margin:'6px 0 0', fontSize:'0.9rem'}}><a href="#before" style={{color:'rgba(255,255,255,0.85)'}}>Your visit</a></p>
+          <p style={{margin:'6px 0 0', fontSize:'0.9rem'}}><a href="#appointment" style={{color:'rgba(255,255,255,0.85)'}}>Plan a visit</a></p>
+        </div>
+        <div className="footer-bot" style={{gridColumn:'1 / -1'}}>
+          <span>© {new Date().getFullYear()} Roots and Grins Dental Clinic. All rights reserved.</span>
+          <span>Made with care in Bengaluru.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FloatingWA() {
+  return (
+    <>
+      <a className="float-wa" href={waLink("Hi Roots and Grins, I have a quick question.")} aria-label="Chat on WhatsApp">
+        <Icon name="whatsapp" size={28}/>
+      </a>
+      <div className="mobile-bar">
+        <a className="mb-wa" href={waLink("Hi Roots and Grins, I have a question.")}>
+          <span className="wa-pulse"><Icon name="whatsapp" size={14}/></span> WhatsApp
+        </a>
+        <a className="mb-call" href={telLink}>
+          <Icon name="phone" size={16}/> Call
+        </a>
+      </div>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Header/>
+      <Hero/>
+      <Reviews/>
+      <About/>
+      <Treatments/>
+      <Questions/>
+      <BeforeTreatment/>
+      <Appointment/>
+      <Contact/>
+      <Footer/>
+      <FloatingWA/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
